@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Arremate 7</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q3nk0q8TELwUBnkWWdJOD1kSjnzAY3Pe1HwV68kXq/M=' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob:; manifest-src 'self'; frame-src https://arremate-7.firebaseapp.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Monte seu time no leilão, treine a galera e jogue os lances decisivos num fut 7 em pixel art, direto no navegador.">
 <meta name="theme-color" content="#1b4fa8">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
@@ -11,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><link rel="manifest" href="manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Jersey+10&display=swap">
+<style>@font-face{font-family:"Archivo";font-weight:400;font-display:swap;src:url(archivo-400.woff2) format("woff2")}@font-face{font-family:"Archivo";font-weight:600;font-display:swap;src:url(archivo-600.woff2) format("woff2")}@font-face{font-family:"Archivo";font-weight:800;font-display:swap;src:url(archivo-800.woff2) format("woff2")}@font-face{font-family:"Jersey 10";font-weight:400;font-display:swap;src:url(jersey-10.woff2) format("woff2")}</style>
 <style>
 /* Cores: azulejo (azul e cal), dendê, mar, pimenta e tinta. Jersey 10 nos letreiros, Archivo no texto. */
 :root{--tinta:#12204a;--azul:#1b4fa8;--azulclaro:#dbe8fb;--cal:#fbfdff;--dende:#f5921e;--mar:#21adbb;--pimenta:#d92f2a;--folha:#23823f;--cinza:#5a6687;--n:5px}
@@ -156,6 +157,8 @@ tr.eu td{background:#ffe2ad}td.pt{font:400 24px/1 "Jersey 10"}
 .carta{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center;background:var(--cal);padding:12px;width:100%;text-align:left;font-weight:400}.carta img{width:54px;height:54px}.carta b{display:block;font:400 28px/1 "Jersey 10";margin-bottom:4px;color:var(--azul)}.carta+.carta{margin-top:6px}.modal .carta+.carta{margin-top:0}
 .sup{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;background:#ffd23f;padding:4px 10px}.sup img{height:32px}.sup b{font:400 24px/1 "Jersey 10"}.sup[disabled]{background:#c5cfe2;color:#4d5a7a;cursor:default}
 .replay{background:var(--tinta);color:#fff;display:grid}.replay p{padding:12px 14px}.replay p b{display:block;font:400 28px/1 "Jersey 10";margin-bottom:3px}.replay .bt{margin:0 14px 14px;width:calc(100% - 28px)}
+/* conta e privacidade */
+.idade{border:0;margin:6px 0 0;padding:0;display:grid;gap:2px}.idade legend{font-weight:600;padding:0;margin-bottom:2px}.campos2 .idade label,.campos2 label.li{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px}.idade input{width:22px;height:22px;min-height:0;flex:none;margin:0!important;accent-color:var(--azul)}a{color:var(--azul)}.priv{display:flex;justify-content:center;gap:18px}.priv a{color:inherit;padding:6px 0}
 /* jogar com os amigos */
 .menu .rod{gap:4px 10px}.menu .rod .elo{font-size:14px}
 .onl{background:#2fa052;color:#fff}.onl small{display:block;font:600 14px/1.2 Archivo;margin-top:5px}
@@ -1052,9 +1055,11 @@ function novaPartida(cv,A,B,ui,extra={}){
 // ───────── Contas e progresso na nuvem (Firebase) ─────────
 // O login e a senha ficam com o Firebase Authentication: o jogo nunca vê nem guarda senha.
 // O progresso vai para o Firestore em saves/{id da conta}, que só o dono da conta consegue ler (firestore.rules).
+// contas/{id} guarda só o aceite dos termos: versão, faixa de idade e data. Sem aceite, nada do jogo sobe.
+const VERSAO='2026-12-30';
 const Nuvem=(()=>{
   const cfg=window.FIREBASE_CONFIG,ligada=!!(cfg&&cfg.apiKey&&window.firebase);
-  const N={ligada,estado:ligada?'carregando':'desligada',aviso:'',recado:'',conflito:null,muda(){}};
+  const N={ligada,estado:ligada?'carregando':'desligada',aviso:'',falha:'',recado:'',conflito:null,muda(){}};
   if(!ligada)return N;
   firebase.initializeApp(cfg);const auth=firebase.auth();auth.languageCode='pt-BR';if(cfg.simulador)auth.useEmulator(cfg.simulador,{disableWarnings:true});
   const doc=()=>`https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/saves/${auth.currentUser.uid}`;
@@ -1069,6 +1074,15 @@ const Nuvem=(()=>{
   async function abre(t){if(t.startsWith('j:'))return t.slice(2);const u=Uint8Array.from(atob(t.slice(2)),c=>c.charCodeAt(0));return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
   async function pede(m,url,corpo){const t=await auth.currentUser.getIdToken();return fetch(url,{method:m,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:corpo&&JSON.stringify(corpo)})}
   async function le(){const r=await pede('GET',doc());if(r.status===404)return null;if(!r.ok)throw Error('nuvem '+r.status);const d=await r.json();return{t:await abre(d.fields.dados.stringValue),v:d.updateTime}}
+
+  // ── aceite da política e dos termos ──
+  const ficha=()=>doc().replace('/saves/','/contas/'),chaveOk=()=>'arremate7-aceite-'+auth.currentUser.uid;let faixaNova='',nova=true;
+  async function leFicha(){const r=await pede('GET',ficha());if(r.status===404)return null;if(!r.ok)throw Error('ficha '+r.status);const f=(await r.json()).fields;return{versao:f.versao.stringValue,faixa:f.faixa.stringValue,em:f.em.timestampValue}}
+  async function aceitou(){if(ls.le(chaveOk())===VERSAO)return true;const f=await leFicha();nova=!f;if(f?.versao!==VERSAO)return false;ls.poe(chaveOk(),VERSAO);return true}
+  async function poeAceite(faixa){const r=await pede('PATCH',ficha(),{fields:{versao:{stringValue:VERSAO},faixa:{stringValue:faixa},em:{timestampValue:new Date().toISOString()}}});if(!r.ok)throw Error('aceite '+r.status);ls.poe(chaveOk(),VERSAO)}
+  N.aceita=async faixa=>{await poeAceite(faixa);await dentro(auth.currentUser)};
+  // quem nunca aceitou e desiste não deixa cadastro para trás
+  N.recusa=async()=>{const u=auth.currentUser;if(u&&nova)await u.delete().catch(()=>{});await auth.signOut()};
 
   let relogio=0,enviando=false,denovo=false,lido=false,espera=0;
   N.agenda=()=>{if(!conta)return;poeMeta({...meta(),sujo:true});if(N.conflito)return;diz('Salvando na sua conta...');clearTimeout(relogio);relogio=setTimeout(envia,1500)};
@@ -1100,20 +1114,30 @@ const Nuvem=(()=>{
   auth.onAuthStateChanged(async u=>{
     clearTimeout(relogio);lido=false;N.conflito=null;N.aviso='';
     if(!u){conta=null;S=null;N.estado='fora';N.muda();return}
+    conta=null;S=null;N.falha='';N.estado='buscando';N.muda();
+    try{if(!await aceitou()){if(!faixaNova){N.estado='aceite';N.muda();return}await poeAceite(faixaNova)}faixaNova=''}
+    catch(e){console.warn(e);N.falha='Não consegui falar com a sua conta agora. Confira a internet e tente de novo.';N.estado='aceite';N.muda();return}
+    await dentro(u);
+  });
+  async function dentro(u){
     conta={uid:u.uid,nome:u.displayName||(u.email||'craque').split('@')[0],email:u.email};S=null;N.estado='buscando';N.muda();
     try{await concilia()}catch(e){console.warn(e);diz(navigator.onLine?'Não consegui falar com a sua conta agora. Dá pra jogar, e eu tento salvar depois.':'Sem internet. O jogo fica salvo neste aparelho por enquanto.')}
     if(conta?.uid===u.uid){N.estado='dentro';N.muda()}
-  });
+  }
   addEventListener('online',()=>{espera=0;envia()});document.addEventListener('visibilitychange',()=>{if(document.hidden)envia()});
 
   const ERROS={'auth/invalid-credential':'E-mail ou senha errados.','auth/wrong-password':'E-mail ou senha errados.','auth/user-not-found':'E-mail ou senha errados.','auth/invalid-email':'Esse e-mail não parece certo. Confira se faltou algo.','auth/email-already-in-use':'Já existe uma conta com esse e-mail. Entre com ela ou recupere a senha.','auth/weak-password':'Senha fraca. Use pelo menos 8 caracteres.','auth/password-does-not-meet-requirements':'Senha fraca. Misture letras e números.','auth/too-many-requests':'Muitas tentativas seguidas. Espere uns minutos e tente de novo.','auth/network-request-failed':'Sem internet. Confira a conexão e tente de novo.','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere pop-ups ou entre com e-mail.','auth/unauthorized-domain':'Este endereço ainda não foi liberado no Firebase (Authentication, Configurações, Domínios autorizados).','auth/operation-not-allowed':'Esse jeito de entrar ainda não foi ligado no Firebase.','auth/user-disabled':'Essa conta foi desativada.','auth/requires-recent-login':'Por segurança, saia, entre de novo e repita.'};
   N.erro=e=>['auth/popup-closed-by-user','auth/cancelled-popup-request','auth/user-cancelled'].includes(e.code)?'':ERROS[e.code]||'Algo deu errado. Tente de novo em instantes.';
   N.entra=(e,s)=>auth.signInWithEmailAndPassword(e,s);
-  N.cadastra=async(nome,e,s)=>{const c=await auth.createUserWithEmailAndPassword(e,s);await c.user.updateProfile({displayName:nome});if(conta)conta.nome=nome;N.muda()};
+  N.cadastra=async(nome,e,s,faixa)=>{faixaNova=faixa;let c;try{c=await auth.createUserWithEmailAndPassword(e,s)}catch(x){faixaNova='';throw x}await c.user.updateProfile({displayName:nome});c.user.sendEmailVerification().catch(()=>{});if(conta)conta.nome=nome;N.muda()};
   N.google=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
   N.recupera=e=>auth.sendPasswordResetEmail(e).catch(x=>{if(x.code!=='auth/user-not-found')throw x});
   N.sai=async()=>{await envia();if(!meta().sujo){ls.poe(chave(),null);ls.poe(chave()+'-meta',null)}await auth.signOut()};
-  N.apaga=async()=>{const u=auth.currentUser,quando=(Date.now()-new Date(u.metadata.lastSignInTime))/6e4;if(quando>4)throw{code:'auth/requires-recent-login'};clearTimeout(relogio);const r=await pede('DELETE',doc());if(!r.ok&&r.status!==404)throw Error('apagar '+r.status);ls.poe(chave(),null);ls.poe(chave()+'-meta',null);await u.delete()};
+  N.apaga=async()=>{const u=auth.currentUser,quando=(Date.now()-new Date(u.metadata.lastSignInTime))/6e4;if(quando>4)throw{code:'auth/requires-recent-login'};clearTimeout(relogio);for(const x of[doc(),ficha()]){const r=await pede('DELETE',x);if(!r.ok&&r.status!==404)throw Error('apagar '+r.status)}ls.poe(chave(),null);ls.poe(chave()+'-meta',null);ls.poe(chaveOk(),null);['eu','sala','estado'].forEach(k=>ls.poe('arremate7-'+k,null));await u.delete()};
+  // direitos de quem tem conta: ver, corrigir e levar os dados
+  N.confirmado=()=>!!auth.currentUser?.emailVerified;N.verifica=()=>auth.currentUser.sendEmailVerification();
+  N.mudaNome=async n=>{await auth.currentUser.updateProfile({displayName:n});conta.nome=n};
+  N.dados=async()=>{const u=auth.currentUser,s=ls.le(chave())||(await le())?.t;return{gerado_em:new Date().toISOString(),conta:{id:u.uid,nome:u.displayName,email:u.email,email_confirmado:u.emailVerified,entra_com:u.providerData.map(p=>p.providerId),criada_em:u.metadata.creationTime,ultimo_acesso:u.metadata.lastSignInTime},aceite:await leFicha(),progresso:s?JSON.parse(s):null}};
   N.envia=envia;return N;
 })();
 // ───────── Jogar com os amigos: sala com código, leilão ao vivo e rodadas ─────────
@@ -1293,7 +1317,7 @@ function telaOnline(){
   mostra(`<section class="tela">${topo('Jogar com os amigos')}<div class="rola"><div class="lote" style="height:150px"><img class="bon" style="height:140px" src="${urlPose(2,'festa')}" alt=""><img class="bon" style="height:140px" src="${urlPose(13,'chute')}" alt=""></div>${nome}<p class="erro" id="oerro" role="alert"></p>
    ${h?`<button class="bt corte" style="min-height:62px" data-a="entraSala" data-v="${h}">Entrar na sala ${h}</button><button class="bt claro corte" data-a="criaSala">Criar outra sala</button>`:
    `<button class="bt corte" style="min-height:62px" data-a="criaSala">Criar uma sala</button><div class="placa corte campos2"><label for="ocod">Já tem um código?</label><input id="ocod" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.15em"><button class="bt azul corte" data-a="entraSala">Entrar na sala</button></div>`}
-   <div class="placa corte"><h2>Como funciona</h2><p>De 2 a 20 pessoas. Cada um começa com um time da base e R$ 100. Os craques saem no leilão ao vivo. Depois é um contra o outro: você joga cinco ataques contra o time do seu amigo, ele joga cinco contra o seu, e quem fizer mais gols vence.</p></div><button class="bt claro corte" data-a="capa">Voltar</button></div></section>`);
+   <div class="placa corte"><h2>Como funciona</h2><p>De 2 a 20 pessoas. Cada um começa com um time da base e R$ 100. Os craques saem no leilão ao vivo. Depois é um contra o outro: você joga cinco ataques contra o time do seu amigo, ele joga cinco contra o seu, e quem fizer mais gols vence.</p></div><p class="leve">Use um apelido. Ele e seus lances passam por um servidor público de mensagens, cifrados com o código da sala. <a href="privacidade.html" target="_blank" rel="noopener">Saiba mais</a>. Tem menos de 12 anos? Jogue com um responsável por perto.</p><button class="bt claro corte" data-a="capa">Voltar</button></div></section>`);
 }
 function pintaO(){
   if(!O||onde==='capa')return;const E=O.E,n=meuN();
@@ -1660,27 +1684,33 @@ let visita=false;
 //#conta
 const senhaInput=(id,novo)=>`<span class="olho"><input id="${id}" name="senha" type="password" autocomplete="${novo?'new-password':'current-password'}" ${novo?'minlength="8"':''} required><button type="button" data-a="olho" data-v="${id}" aria-label="Mostrar senha">Ver</button></span>`;
 //#fim
+const PRIV=Nuvem?'<p class="leve priv"><a href="privacidade.html">Privacidade</a> <a href="termos.html">Termos de uso</a></p>':'';
 function menuCapa(){
   const est=Nuvem?Nuvem.estado:'desligada';
   //#conta
   if(est==='carregando'||est==='buscando')return`<p class="letra" style="font-size:28px;text-align:center;padding:18px 0">${est==='buscando'?'Buscando seu progresso':'Abrindo o portão'}</p>`;
+  if(est==='aceite')return'<button class="bt corte" data-a="abreAceite">Falta um passo pra entrar</button>';
   if(est==='fora'&&!visita)return`<form data-f="entra" class="campos2"><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required><span class="lado"><label for="se">Senha</label><button type="button" class="elo" data-a="senha">Esqueci a senha</button></span>${senhaInput('se')}<p class="erro" role="alert"></p><button class="bt corte">Entrar</button></form>
    <div class="duas duplo"><button class="bt azul corte" data-a="cadastro">Criar conta</button><button class="bt claro corte" data-a="google" style="background:var(--azulclaro)">Entrar com Google</button></div>
-   <button class="bt onl corte" data-a="online">Jogar com os amigos</button><div class="lado rod"><button class="elo" data-a="desafio">Desafio do dia</button><button class="elo" data-a="visita">Jogar sem conta</button><button class="elo" data-a="convida">Compartilhar</button></div>`;
+   <button class="bt onl corte" data-a="online">Jogar com os amigos</button><div class="lado rod"><button class="elo" data-a="desafio">Desafio do dia</button><button class="elo" data-a="visita">Jogar sem conta</button><button class="elo" data-a="convida">Compartilhar</button></div>${PRIV}`;
   //#fim
   const g=carrega();S=g||S;let q='';
   if(g)q=`<button class="bt cont corte" data-a="continua">${escudo(g.eu,46)}<span>Continuar com o ${CLUBES[g.eu].nome}</span><small>Temporada ${g.ano}, ${SERIE[minhaDiv()]}, ${g.res.length?lugar()+'º lugar':'antes da estreia'}</small></button>`;
   const quem=conta?`<div class="lado"><b class="letra" style="font-size:28px;color:var(--azul)">Fala, ${esc(conta.nome)}!</b><button class="elo" data-a="conta">Minha conta</button></div>${Nuvem.recado?`<p>${Nuvem.recado}</p>`:''}`:est==='fora'?`<div class="lado"><span>Jogando sem conta</span><button class="elo" data-a="volta0">Entrar ou criar conta</button></div>`:'';
-  return`${quem}${q}<button class="bt corte ${g?'azul':''}" data-a="clubes">Novo jogo</button>${telaOnline?'<button class="bt onl corte" data-a="online">Jogar com os amigos<small>Leilão ao vivo e um contra o outro</small></button>':''}<button class="bt dia corte" data-a="desafio">${fezHoje()?`Desafio de hoje: ${pontos(leDia().res)} de 5`:'Desafio do dia'}<small>${fezHoje()?'Toque pra ver e mandar no grupo':'Cinco lances, os mesmos pra todo mundo'}</small></button>${Nuvem?`<button class="bt claro corte" style="background:var(--azulclaro)" data-a="convida">Chamar a galera</button>`:''}<div class="tresb"><button data-a="como">Como se joga</button><button data-a="trofeus">Troféus</button><button data-a="som" id="bsom">${Som.on?'Som ligado':'Som mudo'}</button></div>${conta?`<p class="leve" id="nuv">${Nuvem.aviso}</p>`:''}`;
+  return`${quem}${q}<button class="bt corte ${g?'azul':''}" data-a="clubes">Novo jogo</button>${telaOnline?'<button class="bt onl corte" data-a="online">Jogar com os amigos<small>Leilão ao vivo e um contra o outro</small></button>':''}<button class="bt dia corte" data-a="desafio">${fezHoje()?`Desafio de hoje: ${pontos(leDia().res)} de 5`:'Desafio do dia'}<small>${fezHoje()?'Toque pra ver e mandar no grupo':'Cinco lances, os mesmos pra todo mundo'}</small></button>${Nuvem?`<button class="bt claro corte" style="background:var(--azulclaro)" data-a="convida">Chamar a galera</button>`:''}<div class="tresb"><button data-a="como">Como se joga</button><button data-a="trofeus">Troféus</button><button data-a="som" id="bsom">${Som.on?'Som ligado':'Som mudo'}</button></div>${conta?`<p class="leve" id="nuv">${Nuvem.aviso}</p>`:''}${PRIV}`;
 }
-if(Nuvem)Nuvem.muda=()=>{if(onde==='capa'&&$('#menu')){$('#menu').innerHTML=menuCapa();if(Nuvem.recado&&Nuvem.estado==='dentro')Nuvem.recado=''}
+if(Nuvem)Nuvem.muda=()=>{if(Nuvem.estado==='aceite'&&onde!=='partida'&&!(telaOnline&&O))return telaAceite();if(onde==='aceite'&&Nuvem.estado!=='buscando')return telaCapa();if(onde==='capa'&&$('#menu')){$('#menu').innerHTML=menuCapa();if(Nuvem.recado&&Nuvem.estado==='dentro')Nuvem.recado=''}
   if(['cadastro','senha'].includes(onde)&&Nuvem.estado==='dentro')telaCapa();if(onde==='conta'&&!conta)telaCapa();if(Nuvem.conflito&&onde!=='partida')telaConflito()};
 //#conta
+const LINKP='href="privacidade.html" target="_blank" rel="noopener"',LINKT='href="termos.html" target="_blank" rel="noopener"';
+const campoIdade=()=>`<fieldset class="idade"><legend>Qual é a sua idade?</legend><label><input type="radio" name="faixa" value="18+" required>18 anos ou mais</label><label><input type="radio" name="faixa" value="12a17">De 12 a 17, e meu responsável autorizou</label><label><input type="radio" name="faixa" value="menos">Menos de 12 anos</label></fieldset><label class="idade li"><input type="checkbox" name="li" required><span>Li a <a ${LINKP}>Política de Privacidade</a> e aceito os <a ${LINKT}>Termos de Uso</a></span></label>`;
+const CRIANCA='Pra criar conta é preciso ter 12 anos ou mais. Você pode jogar sem conta: fica tudo salvo só neste aparelho.';
+function telaAceite(){onde='aceite';mostra(`<section class="tela">${topo('Falta um passo')}<div class="rola"><form data-f="aceita" class="placa corte campos2"><p style="margin-bottom:8px">Antes de salvar o seu progresso, responda isto. Guardamos só a sua faixa de idade, nunca a data de nascimento.</p>${campoIdade()}<p class="erro" role="alert">${Nuvem.falha}</p><button class="bt corte">Aceitar e jogar</button></form><button class="bt claro corte" data-a="naoAceito">Não aceito, sair</button></div></section>`)}
 const formTela=(tit,html)=>`<section class="tela">${topo(tit)}<div class="rola"><div class="vitrine" style="height:120px"><img src="${urlPose(0,'festa')}" alt="" style="height:116px"><img src="${urlPose(9,'pe')}" alt="" style="height:116px"><img src="${urlPose(18,'chute')}" alt="" style="height:116px"></div>${html}<button class="bt claro corte" data-a="capa">Voltar</button></div></section>`;
-function telaCadastro(){onde='cadastro';mostra(formTela('Criar conta',`<form data-f="cadastra" class="placa corte campos2"><label for="no">Seu nome no jogo</label><input id="no" name="nome" maxlength="20" autocomplete="nickname" required><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required><label for="se">Senha, com pelo menos 8 caracteres</label>${senhaInput('se',1)}<p class="erro" role="alert"></p><button class="bt corte">Criar conta e jogar</button></form>
+function telaCadastro(){onde='cadastro';mostra(formTela('Criar conta',`<form data-f="cadastra" class="placa corte campos2"><label for="no">Seu nome no jogo</label><input id="no" name="nome" maxlength="20" autocomplete="nickname" required><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required><label for="se">Senha, com pelo menos 8 caracteres</label>${senhaInput('se',1)}${campoIdade()}<p class="erro" role="alert"></p><button class="bt corte">Criar conta e jogar</button></form>
   <button class="bt azul corte" data-a="google">Criar com a conta Google</button><p class="erro" id="erg" role="alert"></p><p class="leve">Seu e-mail serve só pra você entrar e recuperar a senha. Dá pra apagar a conta quando quiser, em Minha conta.</p>`))}
 function telaSenha(){onde='senha';mostra(formTela('Recuperar senha',`<form data-f="recupera" class="placa corte campos2"><label for="em">E-mail da conta</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required><p class="erro" role="alert"></p><button class="bt corte">Mandar link</button></form>`))}
-function telaConta(){onde='conta';if(!conta)return telaCapa();mostra(formTela('Minha conta',`<div class="placa corte"><h2>${esc(conta.nome)}</h2><p>${esc(conta.email||'')}</p><p class="leve" id="nuv" style="margin-top:6px">${Nuvem.aviso}</p></div><button class="bt corte" data-a="sair">Sair da conta</button><button class="bt claro corte" data-a="apagar" style="color:var(--pimenta)">Apagar minha conta</button><p class="erro" id="erg" role="alert"></p>`))}
+function telaConta(){onde='conta';if(!conta)return telaCapa();mostra(formTela('Minha conta',`<div class="placa corte"><h2>${esc(conta.nome)}</h2><p>${esc(conta.email||'')}</p><p class="leve" id="nuv" style="margin-top:6px">${Nuvem.aviso}</p>${Nuvem.confirmado()?'':'<p style="margin-top:8px">Seu e-mail ainda não foi confirmado. <button class="elo" data-a="verifica">Mandar o link de novo</button></p>'}</div><button class="bt corte" data-a="sair">Sair da conta</button><form data-f="nome" class="placa corte campos2"><label for="nn">Seu nome no jogo</label><input id="nn" name="nome" maxlength="20" value="${esc(conta.nome)}" required><p class="erro" role="alert"></p><button class="bt azul corte">Mudar meu nome</button></form><div class="placa corte" style="display:grid;gap:10px"><h2>Seus dados</h2><p>Você pode ver, corrigir, levar embora ou apagar tudo o que guardamos. Está tudo na <a ${LINKP}>Política de Privacidade</a>.</p><button class="bt claro corte" style="background:var(--azulclaro)" data-a="baixaDados">Baixar meus dados</button></div><button class="bt claro corte" data-a="apagar" style="color:var(--pimenta)">Apagar minha conta</button><p class="erro" id="erg" role="alert"></p>`))}
 const resumo=t=>{try{const s=JSON.parse(t),h=s.datas[s.data];return`${CLUBES[s.eu].nome}, temporada ${s.ano}${s.fase==='fim'?', encerrada':h?h.t==='liga'?`, rodada ${h.r+1}`:', Copa':''}`}catch(e){return'jogo salvo'}};
 function telaConflito(){onde='conflito';const c=Nuvem.conflito;mostra(`<section class="tela">${topo('Qual jogo continuar?')}<div class="rola"><div class="placa corte"><p>Você jogou em dois aparelhos e os jogos ficaram diferentes. O que você não escolher será apagado.</p></div><button class="bt corte" data-a="fica" data-v="nuvem">O da conta<small style="display:block;font:600 14px/1.3 Archivo;margin-top:5px">${resumo(c.n)}</small></button><button class="bt azul corte" data-a="fica" data-v="local">O deste aparelho<small style="display:block;font:600 14px/1.3 Archivo;margin-top:5px">${resumo(c.t)}</small></button></div></section>`)}
 //#fim
@@ -1960,6 +1990,8 @@ const CMD={
   capa:telaCapa,como:telaComo,trofeus:telaTrofeus,clubes(){rasc.clube=ri(0,NC-1);telaClubes()},clube(v){rasc.clube=+v;telaClubes()},longo(v){rasc.longo=!!v;telaClubes()},serie(v){rasc.serie=+v;telaClubes()},
   comeca(){cacheB.clear();urls.clear();novaCampanha(rasc);aba='jogo';sub='minha';telaLeilao()},
   async continua(v,b){if(conta){b.disabled=true;await Nuvem.confere();if(Nuvem.conflito)return}const g=carrega();if(!g)return telaCapa();retoma(g);aba='jogo';telaVest()},
+  abreAceite(){telaAceite()},naoAceito(v,b){b.disabled=true;Nuvem.recusa()},verifica(v,b){Nuvem.verifica().then(()=>{b.outerHTML='Link enviado. Olhe também o spam.'},e=>{$('#erg').textContent=Nuvem.erro(e)})},
+  baixaDados(v,b){b.disabled=true;Nuvem.dados().then(d=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='meus-dados-arremate-7.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);b.textContent='Arquivo baixado'},()=>{$('#erg').textContent='Não consegui juntar seus dados agora. Tente de novo.'}).finally(()=>b.disabled=false)},
   cadastro:telaCadastro,senha:telaSenha,conta:telaConta,visita(){visita=true;Nuvem.muda()},volta0(){visita=false;Nuvem.muda()},
   olho(v,b){const i=$('#'+v),m=i.type==='password';i.type=m?'text':'password';b.textContent=m?'Ocultar':'Ver';b.setAttribute('aria-label',m?'Ocultar senha':'Mostrar senha')},
   async google(v,b){const er=$('#erg')||$('.erro');er.textContent='';b.disabled=true;try{await Nuvem.google()}catch(e){er.textContent=Nuvem.erro(e)}b.disabled=false},
@@ -1992,8 +2024,8 @@ const CMD={
 function retoma(d){S=arruma(d);const l=[...S.times.flatMap(t=>t.el),...(S.lotes||[]),...(S.vit||[])];nomesUsados=new Set(l.map(p=>p.nome));proxId=Math.max(0,...l.map(p=>p.id))+1;cacheB.clear();urls.clear()}
 document.addEventListener('click',e=>{Som.liga();const r=e.target.closest('[data-r]');if(r){if(!r.disabled&&resposta)resposta(r.dataset.r);return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)CMD[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!k||!Nuvem)return;e.preventDefault();const d=new FormData(f),em=(d.get('email')||'').trim(),er=f.querySelector('.erro'),b=f.querySelector('.bt'),t=b.textContent;er.textContent='';
-  if(k==='cadastra'&&!d.get('nome').trim()){er.textContent='Escolha um nome pra aparecer no jogo.';return}b.disabled=true;b.textContent='Um instante';
-  try{if(k==='entra')await Nuvem.entra(em,d.get('senha'));if(k==='cadastra')await Nuvem.cadastra(d.get('nome').trim(),em,d.get('senha'));if(k==='recupera'){await Nuvem.recupera(em);f.innerHTML='<p>Se esse e-mail tiver conta, o link pra criar uma senha nova chega em instantes. Olhe também o spam.</p>'}}
+  if((k==='cadastra'||k==='nome')&&!d.get('nome').trim()){er.textContent='Escolha um nome pra aparecer no jogo.';return}if(d.get('faixa')==='menos'){er.textContent=CRIANCA;return}b.disabled=true;b.textContent='Um instante';
+  try{if(k==='entra')await Nuvem.entra(em,d.get('senha'));if(k==='cadastra')await Nuvem.cadastra(d.get('nome').trim(),em,d.get('senha'),d.get('faixa'));if(k==='aceita'){Nuvem.falha='';await Nuvem.aceita(d.get('faixa'))}if(k==='nome'){await Nuvem.mudaNome(d.get('nome').trim());telaConta()}if(k==='recupera'){await Nuvem.recupera(em);f.innerHTML='<p>Se esse e-mail tiver conta, o link pra criar uma senha nova chega em instantes. Olhe também o spam.</p>'}}
   catch(x){er.textContent=Nuvem.erro(x)}if(b.isConnected){b.disabled=false;b.textContent=t}});
 document.addEventListener('change',e=>{const k=e.target.dataset.bat;if(!k)return;medeMuda(()=>S.bat[k]=e.target.value?+e.target.value:null);salva();telaVest(true);$('#bat-'+k)?.focus()});
 document.addEventListener('input',e=>{if(e.target.dataset.riv)rasc.nomes[+e.target.dataset.riv]=e.target.value});

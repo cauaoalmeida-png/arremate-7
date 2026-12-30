@@ -9,5 +9,14 @@ service cloud.firestore {
         && request.resource.data.dados is string
         && request.resource.data.dados.size() < 900000;
     }
+    // e o próprio aceite dos termos
+    match /contas/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['versao', 'faixa', 'em'])
+        && request.resource.data.versao is string
+        && request.resource.data.versao.size() < 20
+        && request.resource.data.faixa in ['18+', '12a17'];
+    }
   }
 }

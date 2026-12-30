@@ -25,6 +25,10 @@ python -m http.server 8000
 
 Abra http://localhost:8000. Sem o Firebase configurado, o jogo funciona no modo sem conta.
 
+## Privacidade
+
+A política está em `privacidade.html` e os termos em `termos.html`. Se mudarem de um jeito que afete as pessoas, troque também `VERSAO` no código: o jogo pede o aceite de novo. As coleções `saves` (progresso) e `contas` (aceite) só abrem pro dono da conta.
+
 ## Ligar as contas
 
 1. No console do Firebase, crie um projeto.
