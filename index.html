@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Arremate 7</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q3nk0q8TELwUBnkWWdJOD1kSjnzAY3Pe1HwV68kXq/M=' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob:; manifest-src 'self'; frame-src https://arremate-7.firebaseapp.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6F7AU4cgc7GropF6Zuq+3aia92ZropXMrSN+CnVczSU=' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob:; manifest-src 'self'; frame-src https://arremate-7.firebaseapp.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Monte seu time no leilão, treine a galera e jogue os lances decisivos num fut 7 em pixel art, direto no navegador.">
 <meta name="theme-color" content="#1b4fa8">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
@@ -137,7 +137,7 @@ input{font:400 16px Archivo,sans-serif;color:var(--tinta);background:#fff;border
 .gramado::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#fff}
 .gramado button{position:absolute;transform:translate(-50%,-50%);width:84px;padding:0;display:grid;justify-items:center;line-height:1}
 .gramado img{height:46px}
-.gramado .nm{background:var(--tinta);color:#fff;font:600 13px/1 Archivo;padding:4px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gramado .nm{background:var(--tinta);color:#fff;font:600 13px/1 Archivo;padding:4px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gramado .nm.imp{background:var(--pimenta);max-width:none;overflow:visible}
 .gramado .n{position:absolute;right:2px;top:-4px;min-width:28px;height:24px;font-size:22px}
 .gramado .en{width:60px;margin-top:0;height:5px}
 .gramado button.sel,.lin.sel{background:#ffd23f}
@@ -158,14 +158,14 @@ tr.eu td{background:#ffe2ad}td.pt{font:400 24px/1 "Jersey 10"}
 .sup{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;background:#ffd23f;padding:4px 10px}.sup img{height:32px}.sup b{font:400 24px/1 "Jersey 10"}.sup[disabled]{background:#c5cfe2;color:#4d5a7a;cursor:default}
 .replay{background:var(--tinta);color:#fff;display:grid}.replay p{padding:12px 14px}.replay p b{display:block;font:400 28px/1 "Jersey 10";margin-bottom:3px}.replay .bt{margin:0 14px 14px;width:calc(100% - 28px)}
 /* conta e privacidade */
-.idade{border:0;margin:6px 0 0;padding:0;display:grid;gap:2px}.idade legend{font-weight:600;padding:0;margin-bottom:2px}.campos2 .idade label,.campos2 label.li{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px}.idade input{width:22px;height:22px;min-height:0;flex:none;margin:0!important;accent-color:var(--azul)}a{color:var(--azul)}.priv{display:flex;justify-content:center;gap:18px}.priv a{color:inherit;padding:6px 0}
+.dados{margin:0;display:grid;gap:12px}.dados dt{font-size:14px;color:var(--cinza)}.dados dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}.idade{border:0;margin:6px 0 0;padding:0;display:grid;gap:2px}.idade legend{font-weight:600;padding:0;margin-bottom:2px}.campos2 .idade label,.campos2 label.li{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px}.idade input{width:22px;height:22px;min-height:0;flex:none;margin:0!important;accent-color:var(--azul)}a{color:var(--azul)}.priv{display:flex;justify-content:center;gap:18px}.priv a{color:inherit;padding:6px 0}
 /* jogar com os amigos */
 .menu .rod{gap:4px 10px}.menu .rod .elo{font-size:14px}
-.onl{background:#2fa052;color:#fff}.onl small{display:block;font:600 14px/1.2 Archivo;margin-top:5px}
+.onl{background:#2fa052;color:#fff}.rola .bt.onl:has(small){min-height:74px}.onl small{display:block;font:600 14px/1.2 Archivo;margin-top:5px}
 .avisoOn{background:#ffd23f;padding:10px 14px;font-weight:600}.avisoOn[hidden]{display:none}
 .cor{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .cxo{grid-template-columns:repeat(3,minmax(0,1fr))}.cxo .esc{flex:none}.cxo .cor{flex:1;background:none!important;padding:0!important;display:block!important}
-.falas{display:flex;gap:6px;overflow-x:auto}.falas button{flex:none;min-height:44px;padding:0 14px;background:var(--cal);font-size:15px;font-weight:600}
+.falas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}@media(min-width:560px){.falas{flex-wrap:wrap}}.falas button{flex:none;min-height:44px;padding:0 14px;background:var(--cal);font-size:15px;font-weight:600}
 #ofala{position:absolute;z-index:12;left:16px;right:16px;top:76px;background:var(--tinta);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px;font-size:17px}
 .jogoO{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;background:var(--cal);padding:9px 10px;margin-bottom:4px}.jogoO span{display:flex;align-items:center;gap:7px;min-width:0;font-weight:600}.jogoO .cor{display:block}.jogoO>span:last-of-type{justify-content:flex-end}.jogoO b{font:400 28px/1 "Jersey 10";color:var(--azul);white-space:nowrap}.jogoO small{grid-column:1/-1;font-size:13px;text-align:center}
 .tacaO{display:flex;justify-content:center;align-items:flex-end;margin-top:12px}.tacaO img{height:120px}.tacaO .tc{height:72px;align-self:center}
@@ -210,7 +210,7 @@ select{font:400 16px Archivo,sans-serif;color:var(--tinta);background:#fff;borde
 #pop span{display:inline-block;font:400 46px/.9 "Jersey 10";background:var(--cal);color:var(--azul);padding:8px 18px 12px;border:4px solid var(--azul);animation:cai .18s steps(4)}
 #pop span.ruim{color:var(--pimenta);border-color:var(--pimenta)}
 #pop.gol{bottom:auto;top:0;height:100%;display:grid;align-items:center}
-#pop.gol span{border:0;border-block:8px solid var(--c2);background:var(--c1);color:var(--c3);font-size:min(27vw,150px);width:100%;padding:0 0 .1em}
+#pop.gol span{border:0;border-block:8px solid var(--c2);background:var(--c1);color:var(--c3);font-size:min(27vw,150px);width:100%;padding:.1em 0 .1em}
 @keyframes cai{from{transform:translateY(-26px)}}
 #medidor{position:absolute;left:6%;right:6%;top:12px}
 .med{height:46px;background:var(--tinta);padding:7px;touch-action:none}.med div{position:relative;height:100%;background:#d9483f;overflow:hidden}
@@ -715,6 +715,7 @@ const Som={on:true,ctx:null,
 
 // ───────── Partida ─────────
 // O lado 0 ataca para a direita. ui=null roda só a animação de fundo da capa.
+const aosMin=m=>m<=1?'no primeiro minuto':`aos ${m} minutos`;
 function novaPartida(cv,A,B,ui,extra={}){
   const demo=!ui,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let g=cv.getContext('2d'),W=0,H=0,top=0,esc=1,vivo=true,ult=0,relogio=0;
@@ -945,7 +946,7 @@ function novaPartida(cv,A,B,ui,extra={}){
   async function golDe(l,c,as,como){
     J.placar[l]++;J.gols.push({l,p:c.p,as:as?as.p:null,m:Math.max(1,J.min),pen:como==='penalti'});pt(c.p,1.3);if(as)pt(as.p,.8);if(l===1)pt(A.onze[0],-.3);rede=1;festa=l===0?1:.35;seta=null;ui.gol(l,c.p,J.min);bola.preso=true;
     if(l===0){Som.gol();if(!calmo)for(let i=0;i<90;i++)conf.push({x:rnd(0,W),y:rnd(-60,0),vx:rnd(-12,12),vy:rnd(30,70),c:pick([A.kit.a,A.kit.b,'#ffd23f','#ffffff']),v:rnd(3,6)})}else Som.errado();
-    fala(l===0?pick([`É do ${CLUBES[A.i].nome}! ${nm(c)} marca aos ${Math.max(1,J.min)} minutos.`,`${nm(c)} guarda! A arquibancada treme.`])+(as?` Passe de ${nm(as)}.`:''):`Gol do ${CLUBES[B.i].nome}. ${nm(c)} deixa o dele.`);
+    fala(l===0?pick([`É do ${CLUBES[A.i].nome}! ${nm(c)} marca${J.desafio?'!':` ${aosMin(J.min)}.`}`,`${nm(c)} guarda! A arquibancada treme.`])+(as?` Passe de ${nm(as)}.`:''):`Gol do ${CLUBES[B.i].nome}. ${nm(c)} deixa o dele.`);
     c.rot=0;c.z=0;c.pose='festa';await espera(1.5);ui.golSai();if(l===0&&fita&&fita.length>20&&(!J.golaco||marca[0]>=J.golaco.v))J.golaco={v:marca[0],n:marca[1],q:fita,p:c.p,m:J.min};fita=null;
     if(J.desafio){festa=0;bola.preso=false;return}
     if(l===0){olha(FW-100,CY+7,1.3);const e=await ui.escolha('festa',`Como ${nm(c)} comemora?`,[['mortal','Mortal'],['aviao','Aviãozinho'],['danca','Pagodão'],['monte','Montinho']],5)||pick(['mortal','aviao','danca','monte']);await comemora(c,e);A.onze.forEach(p=>p.mo=Math.min(3,p.mo+.4))}
@@ -1133,7 +1134,7 @@ const Nuvem=(()=>{
   N.google=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
   N.recupera=e=>auth.sendPasswordResetEmail(e).catch(x=>{if(x.code!=='auth/user-not-found')throw x});
   N.sai=async()=>{await envia();if(!meta().sujo){ls.poe(chave(),null);ls.poe(chave()+'-meta',null)}await auth.signOut()};
-  N.apaga=async()=>{const u=auth.currentUser,quando=(Date.now()-new Date(u.metadata.lastSignInTime))/6e4;if(quando>4)throw{code:'auth/requires-recent-login'};clearTimeout(relogio);for(const x of[doc(),ficha()]){const r=await pede('DELETE',x);if(!r.ok&&r.status!==404)throw Error('apagar '+r.status)}ls.poe(chave(),null);ls.poe(chave()+'-meta',null);ls.poe(chaveOk(),null);['eu','sala','estado'].forEach(k=>ls.poe('arremate7-'+k,null));await u.delete()};
+  N.apaga=async()=>{const u=auth.currentUser,quando=(Date.now()-new Date(u.metadata.lastSignInTime))/6e4;if(quando>4)throw{code:'auth/requires-recent-login'};clearTimeout(relogio);for(const x of[doc(),ficha()]){const r=await pede('DELETE',x);if(!r.ok&&r.status!==404)throw Error('apagar '+r.status)}ls.poe(chave(),null);ls.poe(chave()+'-meta',null);ls.poe(chaveOk(),null);['eu','sala','estado','dia'].forEach(k=>ls.poe('arremate7-'+k,null));await u.delete()};
   // direitos de quem tem conta: ver, corrigir e levar os dados
   N.confirmado=()=>!!auth.currentUser?.emailVerified;N.verifica=()=>auth.currentUser.sendEmailVerification();
   N.mudaNome=async n=>{await auth.currentUser.updateProfile({displayName:n});conta.nome=n};
@@ -1193,6 +1194,9 @@ function limpaE(e){
     pr:(e.fase==='sala'?[]:Array.from({length:n},(_,i)=>e.pr?.[i])).map(p=>({r:(Array.isArray(p?.r)?p.r:[]).slice(0,5).map(x=>int(x,0,2)),fim:!!p?.fim,auto:!!p?.auto})),
     res:(Array.isArray(e.res)?e.res:[]).slice(0,20).map(r=>({g:Array.from({length:n},(_,i)=>int(r?.g?.[i],0,9)),b:int(r?.b,0,9)}))};
 }
+// quem fechou o jogo no meio da disputa acha a sala de novo na tela inicial, por até 20 minutos
+const salaAberta=()=>{const s=leO('sala'),e=leO('estado');return s&&e&&s.cod===e.cod&&Date.now()-e.t<12e5&&e.E?.fase!=='fim'?limpaCod(s.cod):''};
+const botaoVolta=()=>{const c=salaAberta();return c?`<button class="bt onl corte" data-a="voltaSala" data-v="${c}">Voltar pra sala ${c}<small>Você saiu no meio da disputa</small></button>`:''};
 const semLinha=t=>{const e=$('#avisoOn');if(e){e.textContent=t||'';e.hidden=!t}};
 async function entraSala(cod,nome,cria){
   const eu=quemSou();eu.nome=nome;guardaO('eu',eu);saiO();
@@ -1315,7 +1319,7 @@ function telaOnline(){
   onde='online';const e=quemSou(),h=limpaCod((location.hash.match(/sala=(\w+)/)||[])[1]);
   const nome=`<div class="placa corte campos2"><label for="onome">Seu nome na sala</label><input id="onome" maxlength="14" autocomplete="nickname" value="${esc(e.nome||conta?.nome?.slice(0,14)||'')}"></div>`;
   mostra(`<section class="tela">${topo('Jogar com os amigos')}<div class="rola"><div class="lote" style="height:150px"><img class="bon" style="height:140px" src="${urlPose(2,'festa')}" alt=""><img class="bon" style="height:140px" src="${urlPose(13,'chute')}" alt=""></div>${nome}<p class="erro" id="oerro" role="alert"></p>
-   ${h?`<button class="bt corte" style="min-height:62px" data-a="entraSala" data-v="${h}">Entrar na sala ${h}</button><button class="bt claro corte" data-a="criaSala">Criar outra sala</button>`:
+   ${h?'':botaoVolta()}${h?`<button class="bt corte" style="min-height:62px" data-a="entraSala" data-v="${h}">Entrar na sala ${h}</button><button class="bt claro corte" data-a="criaSala">Criar outra sala</button>`:
    `<button class="bt corte" style="min-height:62px" data-a="criaSala">Criar uma sala</button><div class="placa corte campos2"><label for="ocod">Já tem um código?</label><input id="ocod" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.15em"><button class="bt azul corte" data-a="entraSala">Entrar na sala</button></div>`}
    <div class="placa corte"><h2>Como funciona</h2><p>De 2 a 20 pessoas. Cada um começa com um time da base e R$ 100. Os craques saem no leilão ao vivo. Depois é um contra o outro: você joga cinco ataques contra o time do seu amigo, ele joga cinco contra o seu, e quem fizer mais gols vence.</p></div><p class="leve">Use um apelido. Ele e seus lances passam por um servidor público de mensagens, cifrados com o código da sala. <a href="privacidade.html" target="_blank" rel="noopener">Saiba mais</a>. Tem menos de 12 anos? Jogue com um responsável por perto.</p><button class="bt claro corte" data-a="capa">Voltar</button></div></section>`);
 }
@@ -1409,6 +1413,7 @@ async function tentaSala(cod,cria,b){
   }catch(e){saiO();if(b.isConnected){b.disabled=false;b.textContent=t;er.textContent='Não consegui conectar. Confira sua internet e tente de novo.'}}
 }
 const CMDON={
+  voltaSala(v,b){const e=quemSou();if(!e.nome)return telaOnline();b.disabled=true;b.textContent='Conectando';onde='online';entraSala(limpaCod(v),e.nome,false)},
   online(){O?(onde='online',O.tela='',pintaO()):telaOnline()},criaSala(v,b){tentaSala('',true,b)},entraSala(v,b){tentaSala(limpaCod(v||$('#ocod').value),false,b)},
   saiSala(v,b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Sair mesmo?';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=b.classList.contains('caixa')?'Sair':'Sair da sala'}},2500);return}saiO(true);guardaO('sala');history.replaceState(null,'',location.pathname);telaCapa()},
   chamaSala(){espalha(`Bora de Arremate 7 online! Entra na sala ${O.cod}: tem leilão ao vivo e depois é um contra o outro.`,`${LINK}#sala=${O.cod}`)},
@@ -1623,7 +1628,7 @@ function telaDia(d=leDia()){
 let golJ=null,video=null;
 const podeVideo=()=>typeof MediaRecorder!=='undefined'&&!!HTMLCanvasElement.prototype.captureStream;
 const tipoVideo=()=>['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
-const quadroReplay=J=>J.golaco?`<div class="replay"><div class="campo" style="height:min(62vw,300px);min-height:0;flex:none"><canvas id="rep" role="img" aria-label="Replay do golaço"></canvas></div><p><b>Golaço do jogo</b>${J.golaco.p.nome}, ${J.golaco.n.toLowerCase()}, aos ${Math.max(1,J.golaco.m)} minutos</p><div id="pvid"></div></div>`:'';
+const quadroReplay=J=>J.golaco?`<div class="replay"><div class="campo" style="height:min(62vw,300px);min-height:0;flex:none"><canvas id="rep" role="img" aria-label="Replay do golaço"></canvas></div><p><b>Golaço do jogo</b>${J.golaco.p.nome}, ${J.golaco.n.toLowerCase()}, ${aosMin(J.golaco.m)}</p><div id="pvid"></div></div>`:'';
 // o botão de vídeo só aparece onde dá pra mandar ou salvar o arquivo
 async function sabeVideo(){
   if(!podeVideo()||!tipoVideo())return false;const x=tipoVideo().includes('mp4')?'mp4':'webm';
@@ -1644,7 +1649,7 @@ async function fazVideo(b){
     if(marca)g.drawImage(marca,60,108,132,96);letra('Arremate 7',216,160,100,'#ffffff','left',460);
     g.fillStyle='#fbfdff';g.fillRect(30,232,660,130);if(e1)g.drawImage(e1,56,246,90,101);if(e2)g.drawImage(e2,574,246,90,101);letra(`${J.placar[0]} x ${J.placar[1]}`,360,292,110,'#1b4fa8');
     const r=J.repCorte();g.drawImage(rep,r.x,r.y,r.w,r.h,30,380,660,600);g.fillStyle='#d92f2a';g.fillRect(30,380,150,46);letra('Replay',105,402,38,'#ffffff');
-    g.fillStyle='#f5921e';g.fillRect(30,980,660,190);letra(J.golaco.p.nome,360,1032,84,'#12204a');letra(`${J.golaco.n}, aos ${Math.max(1,J.golaco.m)} minutos`,360,1110,52,'#12204a')};
+    g.fillStyle='#f5921e';g.fillRect(30,980,660,190);letra(J.golaco.p.nome,360,1032,84,'#12204a');letra(`${J.golaco.n}, ${aosMin(J.golaco.m)}`,360,1110,52,'#12204a')};
   J.repIni();pinta();mr.start(250);const t0=performance.now();
   await new Promise(ok=>{const p=()=>{const k=(performance.now()-t0)/1000/dur;if(k>=1||!b.isConnected)return ok();pinta();b.textContent=`Gravando ${Math.round(k*100)}%`;requestAnimationFrame(p)};requestAnimationFrame(p)});
   mr.stop();await fim;st.getTracks().forEach(t=>t.stop());if(!b.isConnected)return;const ext=tipo.includes('mp4')?'mp4':'webm';video=new File(partes,`golaco-arremate-7.${ext}`,{type:tipo.split(';')[0]});b.disabled=false;b.textContent=Nuvem?'Mandar o vídeo pro grupo':'Salvar o vídeo';
@@ -1692,12 +1697,12 @@ function menuCapa(){
   if(est==='aceite')return'<button class="bt corte" data-a="abreAceite">Falta um passo pra entrar</button>';
   if(est==='fora'&&!visita)return`<form data-f="entra" class="campos2"><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required><span class="lado"><label for="se">Senha</label><button type="button" class="elo" data-a="senha">Esqueci a senha</button></span>${senhaInput('se')}<p class="erro" role="alert"></p><button class="bt corte">Entrar</button></form>
    <div class="duas duplo"><button class="bt azul corte" data-a="cadastro">Criar conta</button><button class="bt claro corte" data-a="google" style="background:var(--azulclaro)">Entrar com Google</button></div>
-   <button class="bt onl corte" data-a="online">Jogar com os amigos</button><div class="lado rod"><button class="elo" data-a="desafio">Desafio do dia</button><button class="elo" data-a="visita">Jogar sem conta</button><button class="elo" data-a="convida">Compartilhar</button></div>${PRIV}`;
+   ${botaoVolta()}<button class="bt onl corte" data-a="online">Jogar com os amigos</button><div class="lado rod"><button class="elo" data-a="desafio">Desafio do dia</button><button class="elo" data-a="visita">Jogar sem conta</button><button class="elo" data-a="convida">Compartilhar</button></div>${PRIV}`;
   //#fim
   const g=carrega();S=g||S;let q='';
   if(g)q=`<button class="bt cont corte" data-a="continua">${escudo(g.eu,46)}<span>Continuar com o ${CLUBES[g.eu].nome}</span><small>Temporada ${g.ano}, ${SERIE[minhaDiv()]}, ${g.res.length?lugar()+'º lugar':'antes da estreia'}</small></button>`;
   const quem=conta?`<div class="lado"><b class="letra" style="font-size:28px;color:var(--azul)">Fala, ${esc(conta.nome)}!</b><button class="elo" data-a="conta">Minha conta</button></div>${Nuvem.recado?`<p>${Nuvem.recado}</p>`:''}`:est==='fora'?`<div class="lado"><span>Jogando sem conta</span><button class="elo" data-a="volta0">Entrar ou criar conta</button></div>`:'';
-  return`${quem}${q}<button class="bt corte ${g?'azul':''}" data-a="clubes">Novo jogo</button>${telaOnline?'<button class="bt onl corte" data-a="online">Jogar com os amigos<small>Leilão ao vivo e um contra o outro</small></button>':''}<button class="bt dia corte" data-a="desafio">${fezHoje()?`Desafio de hoje: ${pontos(leDia().res)} de 5`:'Desafio do dia'}<small>${fezHoje()?'Toque pra ver e mandar no grupo':'Cinco lances, os mesmos pra todo mundo'}</small></button>${Nuvem?`<button class="bt claro corte" style="background:var(--azulclaro)" data-a="convida">Chamar a galera</button>`:''}<div class="tresb"><button data-a="como">Como se joga</button><button data-a="trofeus">Troféus</button><button data-a="som" id="bsom">${Som.on?'Som ligado':'Som mudo'}</button></div>${conta?`<p class="leve" id="nuv">${Nuvem.aviso}</p>`:''}${PRIV}`;
+  return`${quem}${telaOnline?botaoVolta():''}${q}<button class="bt corte ${g?'azul':''}" data-a="clubes">Novo jogo</button>${telaOnline?'<button class="bt onl corte" data-a="online">Jogar com os amigos<small>Leilão ao vivo e um contra o outro</small></button>':''}<button class="bt dia corte" data-a="desafio">${fezHoje()?`Desafio de hoje: ${pontos(leDia().res)} de 5`:'Desafio do dia'}<small>${fezHoje()?'Toque pra ver e mandar no grupo':'Cinco lances, os mesmos pra todo mundo'}</small></button>${Nuvem?`<button class="bt claro corte" style="background:var(--azulclaro)" data-a="convida">Chamar a galera</button>`:''}<div class="tresb"><button data-a="como">Como se joga</button><button data-a="trofeus">Troféus</button><button data-a="som" id="bsom">${Som.on?'Som ligado':'Som mudo'}</button></div>${conta?`<p class="leve" id="nuv">${Nuvem.aviso}</p>`:''}${PRIV}`;
 }
 if(Nuvem)Nuvem.muda=()=>{if(Nuvem.estado==='aceite'&&onde!=='partida'&&!(telaOnline&&O))return telaAceite();if(onde==='aceite'&&Nuvem.estado!=='buscando')return telaCapa();if(onde==='capa'&&$('#menu')){$('#menu').innerHTML=menuCapa();if(Nuvem.recado&&Nuvem.estado==='dentro')Nuvem.recado=''}
   if(['cadastro','senha'].includes(onde)&&Nuvem.estado==='dentro')telaCapa();if(onde==='conta'&&!conta)telaCapa();if(Nuvem.conflito&&onde!=='partida')telaConflito()};
@@ -1710,8 +1715,14 @@ const formTela=(tit,html)=>`<section class="tela">${topo(tit)}<div class="rola">
 function telaCadastro(){onde='cadastro';mostra(formTela('Criar conta',`<form data-f="cadastra" class="placa corte campos2"><label for="no">Seu nome no jogo</label><input id="no" name="nome" maxlength="20" autocomplete="nickname" required><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required><label for="se">Senha, com pelo menos 8 caracteres</label>${senhaInput('se',1)}${campoIdade()}<p class="erro" role="alert"></p><button class="bt corte">Criar conta e jogar</button></form>
   <button class="bt azul corte" data-a="google">Criar com a conta Google</button><p class="erro" id="erg" role="alert"></p><p class="leve">Seu e-mail serve só pra você entrar e recuperar a senha. Dá pra apagar a conta quando quiser, em Minha conta.</p>`))}
 function telaSenha(){onde='senha';mostra(formTela('Recuperar senha',`<form data-f="recupera" class="placa corte campos2"><label for="em">E-mail da conta</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required><p class="erro" role="alert"></p><button class="bt corte">Mandar link</button></form>`))}
-function telaConta(){onde='conta';if(!conta)return telaCapa();mostra(formTela('Minha conta',`<div class="placa corte"><h2>${esc(conta.nome)}</h2><p>${esc(conta.email||'')}</p><p class="leve" id="nuv" style="margin-top:6px">${Nuvem.aviso}</p>${Nuvem.confirmado()?'':'<p style="margin-top:8px">Seu e-mail ainda não foi confirmado. <button class="elo" data-a="verifica">Mandar o link de novo</button></p>'}</div><button class="bt corte" data-a="sair">Sair da conta</button><form data-f="nome" class="placa corte campos2"><label for="nn">Seu nome no jogo</label><input id="nn" name="nome" maxlength="20" value="${esc(conta.nome)}" required><p class="erro" role="alert"></p><button class="bt azul corte">Mudar meu nome</button></form><div class="placa corte" style="display:grid;gap:10px"><h2>Seus dados</h2><p>Você pode ver, corrigir, levar embora ou apagar tudo o que guardamos. Está tudo na <a ${LINKP}>Política de Privacidade</a>.</p><button class="bt claro corte" style="background:var(--azulclaro)" data-a="baixaDados">Baixar meus dados</button></div><button class="bt claro corte" data-a="apagar" style="color:var(--pimenta)">Apagar minha conta</button><p class="erro" id="erg" role="alert"></p>`))}
+function telaConta(){onde='conta';if(!conta)return telaCapa();mostra(formTela('Minha conta',`<div class="placa corte"><h2>${esc(conta.nome)}</h2><p>${esc(conta.email||'')}</p><p class="leve" id="nuv" style="margin-top:6px">${Nuvem.aviso}</p>${Nuvem.confirmado()?'':'<p style="margin-top:8px">Seu e-mail ainda não foi confirmado. <button class="elo" data-a="verifica">Mandar o link de novo</button></p>'}</div><button class="bt corte" data-a="sair">Sair da conta</button><form data-f="nome" class="placa corte campos2"><label for="nn">Seu nome no jogo</label><input id="nn" name="nome" maxlength="20" value="${esc(conta.nome)}" required><p class="erro" role="alert"></p><button class="bt azul corte">Mudar meu nome</button></form><div class="placa corte" style="display:grid;gap:10px"><h2>Seus dados</h2><p>Você pode ver, corrigir, levar embora ou apagar tudo o que guardamos. Está tudo na <a ${LINKP}>Política de Privacidade</a>.</p><button class="bt claro corte" style="background:var(--azulclaro)" data-a="verDados">Ver meus dados</button></div><button class="bt claro corte" data-a="apagar" style="color:var(--pimenta)">Apagar minha conta</button><p class="erro" id="erg" role="alert"></p>`))}
 const resumo=t=>{try{const s=JSON.parse(t),h=s.datas[s.data];return`${CLUBES[s.eu].nome}, temporada ${s.ano}${s.fase==='fim'?', encerrada':h?h.t==='liga'?`, rodada ${h.r+1}`:', Copa':''}`}catch(e){return'jogo salvo'}};
+// os dados da pessoa em lista, pra ler sem abrir arquivo
+let meusDados=null;
+function mostraDados(){
+  const d=meusDados,c=d.conta,q=x=>x?new Date(x).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Sem registro',L=[['Nome no jogo',c.nome],['E-mail',`${c.email}, ${c.email_confirmado?'confirmado':'ainda não confirmado'}`],['Como você entra',c.entra_com.map(x=>x==='google.com'?'Conta Google':'E-mail e senha').join(' e ')],['Conta criada em',q(c.criada_em)],['Último acesso',q(c.ultimo_acesso)],['Faixa de idade',{'18+':'18 anos ou mais','12a17':'De 12 a 17 anos'}[d.aceite?.faixa]||'Sem registro'],['Aceite da política e dos termos',q(d.aceite?.em)],['Progresso',d.progresso?resumo(JSON.stringify(d.progresso)):'Nenhum jogo salvo']];
+  $('#meus')?.remove();$('.tela').insertAdjacentHTML('beforeend',`<div class="modal" id="meus"><div role="dialog" aria-label="Meus dados"><h2>Meus dados</h2><p>É tudo que a sua conta guarda.</p><dl class="placa corte dados">${L.map(([t,x])=>`<div><dt>${t}</dt><dd>${esc(String(x??''))}</dd></div>`).join('')}</dl><button class="bt azul corte" data-a="baixaDados">Baixar arquivo completo</button><p class="leve">O arquivo traz também cada detalhe do seu jogo salvo. Ele é feito pra levar os dados pra outro sistema, por isso é mais difícil de ler.</p><button class="bt claro corte" data-a="fechaDados">Fechar</button></div></div>`);
+}
 function telaConflito(){onde='conflito';const c=Nuvem.conflito;mostra(`<section class="tela">${topo('Qual jogo continuar?')}<div class="rola"><div class="placa corte"><p>Você jogou em dois aparelhos e os jogos ficaram diferentes. O que você não escolher será apagado.</p></div><button class="bt corte" data-a="fica" data-v="nuvem">O da conta<small style="display:block;font:600 14px/1.3 Archivo;margin-top:5px">${resumo(c.n)}</small></button><button class="bt azul corte" data-a="fica" data-v="local">O deste aparelho<small style="display:block;font:600 14px/1.3 Archivo;margin-top:5px">${resumo(c.t)}</small></button></div></section>`)}
 //#fim
 // compartilhar: menu do celular quando existe, senão WhatsApp e copiar
@@ -1834,7 +1845,7 @@ function abaTime(){
   return`${topo('Escalação',`<span class="caixa">Força ${geral(o)}</span>`)}<div class="rola dupla"><div class="col">
    <div class="ops cinco" style="grid-template-columns:repeat(auto-fit,minmax(62px,1fr))">${Object.keys(FORM).map(f=>`<button data-a="form" data-v="${f}" aria-pressed="${f===S.form}">${f}</button>`).join('')}</div>
    <p class="leve">${p?`${p.nome} selecionado. Toque em outro jogador pra trocar os dois de lugar.`:'Toque em dois jogadores pra trocar os dois de lugar. Mexer muito no time derruba o entrosamento.'}</p>
-   <div class="gramado">${o.map((p,i)=>`<button class="${sel===p.id?'sel':''}" data-a="toca" data-v="${p.id}" style="left:${3+ps[i][0]*94}%;top:${i?83-ps[i][1]*91:89}%" aria-label="${p.nome}, ${POS[p.pos]}, força ${p.f}"><img src="${imgBoneco(p,S.eu,1)}" alt="">${n2(p.f)}<span class="nm">${curto(p.nome)}</span>${barra(p.en)}${encaixe(p.pos,v[i])<1?`<span class="nm" style="background:var(--pimenta)">Improvisado</span>`:''}</button>`).join('')}</div>
+   <div class="gramado">${o.map((p,i)=>`<button class="${sel===p.id?'sel':''}" data-a="toca" data-v="${p.id}" style="left:${3+ps[i][0]*94}%;top:${i?83-ps[i][1]*91:89}%" aria-label="${p.nome}, ${POS[p.pos]}, força ${p.f}"><img src="${imgBoneco(p,S.eu,1)}" alt="">${n2(p.f)}<span class="nm">${curto(p.nome)}</span>${barra(p.en)}${encaixe(p.pos,v[i])<1?`<span class="nm imp">Improvisado</span>`:''}</button>`).join('')}</div>
    </div><div class="col">${p?fichaDe(p):''}<button class="bt azul corte" data-a="melhor">Escalar melhor time</button>
    <div><h2 style="font-size:28px;color:var(--azul);margin-bottom:8px">Reservas</h2>${r.map(p=>lin(p,'toca')).join('')||'<p class="leve">Sem reservas.</p>'}</div></div></div>`;
 }
@@ -1991,7 +2002,8 @@ const CMD={
   comeca(){cacheB.clear();urls.clear();novaCampanha(rasc);aba='jogo';sub='minha';telaLeilao()},
   async continua(v,b){if(conta){b.disabled=true;await Nuvem.confere();if(Nuvem.conflito)return}const g=carrega();if(!g)return telaCapa();retoma(g);aba='jogo';telaVest()},
   abreAceite(){telaAceite()},naoAceito(v,b){b.disabled=true;Nuvem.recusa()},verifica(v,b){Nuvem.verifica().then(()=>{b.outerHTML='Link enviado. Olhe também o spam.'},e=>{$('#erg').textContent=Nuvem.erro(e)})},
-  baixaDados(v,b){b.disabled=true;Nuvem.dados().then(d=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='meus-dados-arremate-7.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);b.textContent='Arquivo baixado'},()=>{$('#erg').textContent='Não consegui juntar seus dados agora. Tente de novo.'}).finally(()=>b.disabled=false)},
+  verDados(v,b){const t=b.textContent;b.disabled=true;$('#erg').textContent='';Nuvem.dados().then(d=>{meusDados=d;mostraDados()},()=>{$('#erg').textContent='Não consegui juntar seus dados agora. Tente de novo.'}).finally(()=>{b.disabled=false;b.textContent=t})},
+  baixaDados(v,b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(meusDados,null,2)],{type:'application/json'}));a.download='meus-dados-arremate-7.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);b.textContent='Arquivo baixado'},fechaDados(){$('#meus')?.remove()},
   cadastro:telaCadastro,senha:telaSenha,conta:telaConta,visita(){visita=true;Nuvem.muda()},volta0(){visita=false;Nuvem.muda()},
   olho(v,b){const i=$('#'+v),m=i.type==='password';i.type=m?'text':'password';b.textContent=m?'Ocultar':'Ver';b.setAttribute('aria-label',m?'Ocultar senha':'Mostrar senha')},
   async google(v,b){const er=$('#erg')||$('.erro');er.textContent='';b.disabled=true;try{await Nuvem.google()}catch(e){er.textContent=Nuvem.erro(e)}b.disabled=false},
