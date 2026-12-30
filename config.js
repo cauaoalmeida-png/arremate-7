@@ -3,7 +3,14 @@
 // Quem protege o progresso de cada pessoa são as regras do arquivo firestore.rules.
 
 // ↓↓↓ cole aqui ↓↓↓
-
+const firebaseConfig = {
+  apiKey: "AIzaSyB90vXcTghU7YiZkkcJ0KOsd3ZYiO1Ol10",
+  authDomain: "arremate-7.firebaseapp.com",
+  projectId: "arremate-7",
+  storageBucket: "arremate-7.firebasestorage.app",
+  messagingSenderId: "588545773344",
+  appId: "1:588545773344:web:a7016801f3a9cb68ec1145"
+};
 
 // ↑↑↑ cole aqui ↑↑↑
 
