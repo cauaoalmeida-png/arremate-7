@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{banco}/documents {
+    // cada conta só lê, grava e apaga o próprio progresso
+    match /saves/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['dados', 'clube', 'em'])
+        && request.resource.data.dados is string
+        && request.resource.data.dados.size() < 900000;
+    }
+  }
+}
